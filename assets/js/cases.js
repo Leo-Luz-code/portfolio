@@ -10,16 +10,10 @@ const CASE_STUDIES = {
       "Reusing the legacy database schema required carefully mapping older table structures and optimizing read queries rather than redesigning the schema from scratch. That deliberate trade-off eliminated migration downtime and accelerated stakeholder validation.",
     impact:
       "Restored reliable, fast access to operational statistics, improved data security posture on a modern TypeScript and NestJS stack, and established a repeatable Strangler Fig path to retire the remaining PHP 5.4 modules.",
-    diagram: [
-      "BEFORE (Legacy Monolith)",
-      "  [Browser] ──► [PHP 5.4 Monolith + Slow Analytics] ──► [Legacy DB]",
-      "",
-      "AFTER (Incremental Strangler Migration)",
-      "  [Operators] ──► [Legacy PHP 5.4 Core] ──────────┐",
-      "                                                  ├──► [Existing Production DB]",
-      "  [Managers]  ──► [Quasar SPA] ──► [NestJS API] ──┘",
-      "                    └─ SGA Estatísticas (approved) -> expanding to all modules",
-    ].join("\n"),
+    diagramSrc: "assets/img/diagrams/sga-architecture.svg",
+    diagramAlt:
+      "Before and after Strangler Fig architecture diagram for SGA Modernization",
+    diagramCaption: "Strangler Fig migration over the existing production database",
     repos: [],
     confidential:
       "Internal institutional system (Prefeitura Municipal de Vitória da Conquista). Production screenshots, internal URLs, and source code are omitted due to confidentiality and data protection (LGPD).",
@@ -36,19 +30,10 @@ const CASE_STUDIES = {
       "Scoped the first RAG/LLM assistant to domain-specific training content instead of broad autonomous workflows, keeping retrieval predictable and maintaining clean boundaries between the core LMS API and AI capabilities.",
     impact:
       "Delivered a complete, open-source proof of concept demonstrating product vision, relational modeling, tamper-evident certificate validation, and practical AI integration.",
-    diagram: [
-      "  [Quasar Web App: Learning Paths · Gamification · Executive Dashboards]",
-      "                              │  HTTPS / REST",
-      "                              ▼",
-      "  [NestJS Backend API]",
-      "     ├── Auth & Role Policies",
-      "     ├── Certificate Engine (Cryptographic Hash Verification)",
-      "     ├── Analytics Aggregator",
-      "     └── AI Assistant Module (RAG Context Retrieval ──► LLM)",
-      "                              │",
-      "                              ▼",
-      "                        [PostgreSQL]",
-    ].join("\n"),
+    diagramSrc: "assets/img/diagrams/univc-architecture.svg",
+    diagramAlt:
+      "Full-stack architecture diagram for UniVC / SIUNI showing Quasar SPA, NestJS modular API, PostgreSQL, and RAG LLM assistant",
+    diagramCaption: "Decoupled Quasar SPA, NestJS API, PostgreSQL, and RAG pipeline",
     repos: [
       {
         label: "Backend Repository",
@@ -73,16 +58,10 @@ const CASE_STUDIES = {
       "Decoupled spatial path computation and telemetry presentation into distinct layers so the web dashboard could monitor vehicle state and routes cleanly without tightly binding UI logic to vehicle-side execution.",
     impact:
       "Recognized as a Finalist at the Bahia Innovate Summit, demonstrating end-to-end execution across architecture design, algorithmic problem solving, agile team leadership, and technical pitching.",
-    diagram: [
-      "  [Spatial Map / Graph Model]",
-      "             │",
-      "             ▼",
-      "  [Shortest-Path Localization Engine] ──► [Navigation State]",
-      "                                                   │ Telemetry Stream",
-      "                                                   ▼",
-      "                                     [agv-dashboard (Web UI)]",
-      "                                     Real-time tracking & fleet status",
-    ].join("\n"),
+    diagramSrc: "assets/img/diagrams/agv-architecture.svg",
+    diagramAlt:
+      "AGV spatial graph shortest-path localization and real-time web telemetry architecture diagram",
+    diagramCaption: "Shortest-path spatial localization streaming live telemetry to agv-dashboard",
     repos: [
       {
         label: "GitHub Repository (agv-dashboard)",
@@ -159,8 +138,14 @@ export function initCases() {
         <p>${item.context}</p>
       </div>
       <div class="modal-block">
-        <p class="modal-section-label">Architecture Blueprint</p>
-        <pre class="modal-diagram"><code>${item.diagram}</code></pre>
+        <p class="modal-section-label">Architecture Diagram</p>
+        <figure class="modal-diagram-figure">
+          <img src="${item.diagramSrc}" alt="${item.diagramAlt}" width="880" height="440">
+          <figcaption class="modal-diagram-caption">
+            <span>${item.diagramCaption}</span>
+            <a href="${item.diagramSrc}" target="_blank" rel="noopener noreferrer">Open full size ↗</a>
+          </figcaption>
+        </figure>
       </div>
       <div class="modal-block">
         <p class="modal-section-label">Architecture Decision</p>

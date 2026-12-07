@@ -1,0 +1,116 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 440" width="880" height="440" role="img" aria-labelledby="sga-title sga-desc">
+  <title id="sga-title">SGA Modernization Strangler Fig Architecture Diagram</title>
+  <desc id="sga-desc">Before and after architecture showing legacy PHP 5.4 analytics decoupled into a NestJS and Quasar service over the shared production database.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#030207"/>
+      <stop offset="50%" stop-color="#06071b"/>
+      <stop offset="100%" stop-color="#110f40"/>
+    </linearGradient>
+    <linearGradient id="accentCard" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#151854"/>
+      <stop offset="100%" stop-color="#0c0c30"/>
+    </linearGradient>
+    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="1" cy="1" r="1" fill="#8aa2ff" fill-opacity="0.14"/>
+    </pattern>
+    <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="0" stdDeviation="8" flood-color="#5e7eff" flood-opacity="0.28"/>
+    </filter>
+    <marker id="arrowBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#7c96ff"/>
+    </marker>
+    <marker id="arrowMuted" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#6b779c"/>
+    </marker>
+    <marker id="arrowAmber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#f59e0b"/>
+    </marker>
+  </defs>
+
+  <!-- Canvas -->
+  <rect width="880" height="440" rx="16" fill="url(#bg)"/>
+  <rect width="880" height="440" rx="16" fill="url(#grid)"/>
+  <rect x="1" y="1" width="878" height="438" rx="15" fill="none" stroke="#8aa2ff" stroke-opacity="0.18"/>
+
+  <!-- ================= BEFORE LANE ================= -->
+  <g font-family="Inter, system-ui, -apple-system, sans-serif">
+    <rect x="28" y="24" width="824" height="122" rx="12" fill="#06071b" fill-opacity="0.65" stroke="#8aa2ff" stroke-opacity="0.12"/>
+    <rect x="44" y="38" width="212" height="22" rx="11" fill="#f59e0b" fill-opacity="0.14" stroke="#f59e0b" stroke-opacity="0.35"/>
+    <text x="56" y="53" fill="#fcd34d" font-size="10.5" font-weight="600" font-family="JetBrains Mono, ui-monospace, monospace" letter-spacing="0.06em">BEFORE · LEGACY BOTTLENECK</text>
+
+    <!-- Legacy Users -->
+    <rect x="48" y="74" width="164" height="54" rx="10" fill="#090923" stroke="#8aa2ff" stroke-opacity="0.22"/>
+    <text x="130" y="98" text-anchor="middle" fill="#e8eefc" font-size="13" font-weight="600">Web Operators</text>
+    <text x="130" y="115" text-anchor="middle" fill="#8c98bd" font-size="11">Daily Service + Reports</text>
+
+    <!-- Arrow 1 -->
+    <line x1="212" y1="101" x2="276" y2="101" stroke="#f59e0b" stroke-width="1.6" stroke-dasharray="4 3" marker-end="url(#arrowAmber)"/>
+
+    <!-- PHP Monolith -->
+    <rect x="284" y="74" width="286" height="54" rx="10" fill="#171126" stroke="#f59e0b" stroke-opacity="0.5"/>
+    <text x="427" y="98" text-anchor="middle" fill="#fef3c7" font-size="13" font-weight="600">PHP 5.4 Monolith (SGA)</text>
+    <text x="427" y="115" text-anchor="middle" fill="#fbbf24" font-size="11" font-family="JetBrains Mono, ui-monospace, monospace">Slow, Unusable Analytics Queries</text>
+
+    <!-- Arrow 2 -->
+    <line x1="570" y1="101" x2="640" y2="101" stroke="#f59e0b" stroke-width="1.6" stroke-dasharray="4 3" marker-end="url(#arrowAmber)"/>
+
+    <!-- Legacy DB -->
+    <rect x="648" y="74" width="184" height="54" rx="10" fill="#090923" stroke="#8aa2ff" stroke-opacity="0.24"/>
+    <ellipse cx="674" cy="93" rx="11" ry="4.5" fill="none" stroke="#8aa2ff" stroke-width="1.4"/>
+    <path d="M 663 93 v 16 c 0 2.5 5 4.5 11 4.5 s 11 -2 11 -4.5 v -16" fill="none" stroke="#8aa2ff" stroke-width="1.4"/>
+    <text x="696" y="98" fill="#e8eefc" font-size="13" font-weight="600">Production DB</text>
+    <text x="696" y="115" fill="#8c98bd" font-size="11">Tightly Coupled</text>
+  </g>
+
+  <!-- ================= AFTER LANE ================= -->
+  <g font-family="Inter, system-ui, -apple-system, sans-serif">
+    <rect x="28" y="166" width="824" height="250" rx="12" fill="#06071b" fill-opacity="0.72" stroke="#5e7eff" stroke-opacity="0.3"/>
+    <rect x="44" y="182" width="292" height="22" rx="11" fill="#34d399" fill-opacity="0.14" stroke="#34d399" stroke-opacity="0.38"/>
+    <text x="56" y="197" fill="#6ee7b7" font-size="10.5" font-weight="600" font-family="JetBrains Mono, ui-monospace, monospace" letter-spacing="0.06em">AFTER · INCREMENTAL STRANGLER MIGRATION</text>
+
+    <!-- Top Branch: Legacy Core Uninterrupted -->
+    <rect x="48" y="220" width="142" height="52" rx="10" fill="#090923" stroke="#8aa2ff" stroke-opacity="0.22"/>
+    <text x="119" y="243" text-anchor="middle" fill="#dce4fb" font-size="12.5" font-weight="600">Operators</text>
+    <text x="119" y="259" text-anchor="middle" fill="#8c98bd" font-size="10.5">Existing Flows</text>
+
+    <line x1="190" y1="246" x2="244" y2="246" stroke="#6b779c" stroke-width="1.5" marker-end="url(#arrowMuted)"/>
+
+    <rect x="252" y="220" width="218" height="52" rx="10" fill="#090923" stroke="#8aa2ff" stroke-opacity="0.2"/>
+    <text x="361" y="243" text-anchor="middle" fill="#cbd5f2" font-size="12.5" font-weight="600">Legacy PHP 5.4 Core</text>
+    <text x="361" y="259" text-anchor="middle" fill="#8c98bd" font-size="10.5">Running with Zero Disruption</text>
+
+    <!-- Path from Legacy Core to Shared DB -->
+    <path d="M 470 246 H 584 Q 598 246 598 260 V 280 Q 598 294 612 294 H 640" fill="none" stroke="#6b779c" stroke-width="1.5" marker-end="url(#arrowMuted)"/>
+
+    <!-- Bottom Branch: Modern SGA Stack -->
+    <rect x="48" y="294" width="142" height="64" rx="10" fill="url(#accentCard)" stroke="#5e7eff" stroke-opacity="0.55"/>
+    <text x="119" y="321" text-anchor="middle" fill="#ffffff" font-size="13" font-weight="600">Quasar SPA</text>
+    <text x="119" y="339" text-anchor="middle" fill="#a5b8ff" font-size="10.5" font-family="JetBrains Mono, ui-monospace, monospace">Vue 3 · Dashboards</text>
+
+    <line x1="190" y1="326" x2="244" y2="326" stroke="#7c96ff" stroke-width="1.8" marker-end="url(#arrowBlue)"/>
+    <text x="217" y="317" text-anchor="middle" fill="#8aa2ff" font-size="9.5" font-family="JetBrains Mono, ui-monospace, monospace">REST</text>
+
+    <!-- Focal NestJS Box -->
+    <rect x="252" y="290" width="278" height="72" rx="12" fill="url(#accentCard)" stroke="#5e7eff" stroke-width="1.6" filter="url(#glow)"/>
+    <text x="391" y="317" text-anchor="middle" fill="#ffffff" font-size="13.5" font-weight="700">NestJS API · SGA Estatísticas</text>
+    <text x="391" y="336" text-anchor="middle" fill="#b7c7ff" font-size="11">Optimized SQL · Typed Auth · Security</text>
+    <rect x="331" y="344" width="120" height="14" rx="7" fill="#34d399" fill-opacity="0.16"/>
+    <text x="391" y="354" text-anchor="middle" fill="#6ee7b7" font-size="9" font-weight="600" font-family="JetBrains Mono, ui-monospace, monospace">APPROVED IN TESTING</text>
+
+    <!-- Path from NestJS to Shared DB -->
+    <path d="M 530 326 H 584 Q 598 326 598 312 V 310 Q 598 296 612 296 H 640" fill="none" stroke="#7c96ff" stroke-width="1.8" marker-end="url(#arrowBlue)"/>
+
+    <!-- Shared Production DB -->
+    <rect x="648" y="256" width="184" height="82" rx="12" fill="#0c0c30" stroke="#34d399" stroke-opacity="0.55" stroke-width="1.4"/>
+    <ellipse cx="676" cy="285" rx="12" ry="5" fill="none" stroke="#6ee7b7" stroke-width="1.5"/>
+    <path d="M 664 285 v 20 c 0 2.8 5.4 5 12 5 s 12 -2.2 12 -5 v -20" fill="none" stroke="#6ee7b7" stroke-width="1.5"/>
+    <text x="700" y="292" fill="#ffffff" font-size="13" font-weight="700">Shared DB</text>
+    <text x="700" y="309" fill="#6ee7b7" font-size="10.5" font-family="JetBrains Mono, ui-monospace, monospace">Zero Downtime</text>
+    <text x="700" y="325" fill="#9ba8cf" font-size="10">Reused Existing Schema</text>
+
+    <!-- Phase 2 Expansion Strip -->
+    <rect x="252" y="374" width="580" height="28" rx="8" fill="#5e7eff" fill-opacity="0.1" stroke="#5e7eff" stroke-opacity="0.35" stroke-dasharray="5 3"/>
+    <text x="542" y="392" text-anchor="middle" fill="#b7c7ff" font-size="11" font-family="JetBrains Mono, ui-monospace, monospace">Phase 2 Expansion: Incrementally migrating remaining SGA modules onto NestJS + Quasar</text>
+  </g>
+</svg>
