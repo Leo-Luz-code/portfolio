@@ -240,30 +240,79 @@
           </aside>
         </div>
 
-        <!-- Seamless Infinite Stack Marquee -->
+        <!-- Seamless Infinite Stack Marquee (Icon-first) -->
         <div class="stack-strip" aria-label="Technical stack">
           <div class="stack-strip-head">
             <span class="stack-strip-label">Core Technologies &amp; Active Tracks</span>
-            <span class="stack-strip-label">Hover to pause</span>
+            <div class="stack-legend" aria-label="Stack legend">
+              <span class="stack-legend-item"><span class="legend-dot" aria-hidden="true"></span>Core</span>
+              <span class="stack-legend-item"><span class="legend-dot legend-dot-expanding" aria-hidden="true"></span>Expanding</span>
+            </div>
           </div>
 
           <div class="marquee" data-marquee>
             <div class="marquee-track">
-              <span class="stack-pill"><span class="stack-dot" aria-hidden="true"></span>TypeScript</span>
-              <span class="stack-pill"><span class="stack-dot" aria-hidden="true"></span>Node.js</span>
-              <span class="stack-pill"><span class="stack-dot" aria-hidden="true"></span>NestJS</span>
-              <span class="stack-pill"><span class="stack-dot" aria-hidden="true"></span>Python</span>
-              <span class="stack-pill"><span class="stack-dot" aria-hidden="true"></span>Vue 3 &amp; Quasar</span>
-              <span class="stack-pill"><span class="stack-dot" aria-hidden="true"></span>PostgreSQL</span>
-              <span class="stack-pill"><span class="stack-dot" aria-hidden="true"></span>MySQL</span>
-              <span class="stack-pill"><span class="stack-dot" aria-hidden="true"></span>Prisma ORM</span>
-              <span class="stack-pill"><span class="stack-dot" aria-hidden="true"></span>RESTful APIs</span>
-              <span class="stack-pill"><span class="stack-dot" aria-hidden="true"></span>Tailwind CSS</span>
-              <span class="stack-pill"><span class="stack-dot" aria-hidden="true"></span>C / C++</span>
-              <span class="stack-pill"><span class="stack-dot" aria-hidden="true"></span>Linux &amp; Git/GitLab</span>
-              <span class="stack-pill stack-pill-expanding"><span class="stack-dot" aria-hidden="true"></span>RAG &amp; LLMs (Expanding)</span>
-              <span class="stack-pill stack-pill-expanding"><span class="stack-dot" aria-hidden="true"></span>AWS &amp; Cloud (Expanding)</span>
-              <span class="stack-pill stack-pill-expanding"><span class="stack-dot" aria-hidden="true"></span>Docker &amp; Redis (Expanding)</span>
+              <span class="stack-tile" style="--brand: #3178c6" data-label="TypeScript" title="TypeScript">
+                <svg class="tech-icon" role="img" aria-label="TypeScript"><use href="assets/icons/tech-sprite.svg#tech-typescript"></use></svg>
+              </span>
+              <span class="stack-tile" style="--brand: #5fa04e" data-label="Node.js" title="Node.js">
+                <svg class="tech-icon" role="img" aria-label="Node.js"><use href="assets/icons/tech-sprite.svg#tech-nodejs"></use></svg>
+              </span>
+              <span class="stack-tile" style="--brand: #e0234e" data-label="NestJS" title="NestJS">
+                <svg class="tech-icon" role="img" aria-label="NestJS"><use href="assets/icons/tech-sprite.svg#tech-nestjs"></use></svg>
+              </span>
+              <span class="stack-tile" style="--brand: #3776ab" data-label="Python" title="Python">
+                <svg class="tech-icon" role="img" aria-label="Python"><use href="assets/icons/tech-sprite.svg#tech-python"></use></svg>
+              </span>
+              <span class="stack-tile" style="--brand: #4fc08d" data-label="Vue 3" title="Vue 3">
+                <svg class="tech-icon" role="img" aria-label="Vue.js"><use href="assets/icons/tech-sprite.svg#tech-vuejs"></use></svg>
+              </span>
+              <span class="stack-tile" style="--brand: #38bdf8" data-label="Quasar" title="Quasar Framework">
+                <svg class="tech-icon" role="img" aria-label="Quasar Framework"><use href="assets/icons/tech-sprite.svg#tech-quasar"></use></svg>
+              </span>
+              <span class="stack-tile" style="--brand: #4169e1" data-label="PostgreSQL" title="PostgreSQL">
+                <svg class="tech-icon" role="img" aria-label="PostgreSQL"><use href="assets/icons/tech-sprite.svg#tech-postgresql"></use></svg>
+              </span>
+              <span class="stack-tile" style="--brand: #4479a1" data-label="MySQL" title="MySQL">
+                <svg class="tech-icon" role="img" aria-label="MySQL"><use href="assets/icons/tech-sprite.svg#tech-mysql"></use></svg>
+              </span>
+              <span class="stack-tile" style="--brand: #5a67d8" data-label="Prisma ORM" title="Prisma ORM">
+                <svg class="tech-icon" role="img" aria-label="Prisma ORM"><use href="assets/icons/tech-sprite.svg#tech-prisma"></use></svg>
+              </span>
+              <span class="stack-tile" style="--brand: #06b6d4" data-label="Tailwind CSS" title="Tailwind CSS">
+                <svg class="tech-icon" role="img" aria-label="Tailwind CSS"><use href="assets/icons/tech-sprite.svg#tech-tailwindcss"></use></svg>
+              </span>
+              <span class="stack-tile" style="--brand: #a8b9cc" data-label="C" title="C">
+                <svg class="tech-icon" role="img" aria-label="C"><use href="assets/icons/tech-sprite.svg#tech-c"></use></svg>
+              </span>
+              <span class="stack-tile" style="--brand: #00599c" data-label="C++" title="C++">
+                <svg class="tech-icon" role="img" aria-label="C++"><use href="assets/icons/tech-sprite.svg#tech-cplusplus"></use></svg>
+              </span>
+              <span class="stack-tile" style="--brand: #fcc624" data-label="Linux" title="Linux">
+                <svg class="tech-icon" role="img" aria-label="Linux"><use href="assets/icons/tech-sprite.svg#tech-linux"></use></svg>
+              </span>
+              <span class="stack-tile" style="--brand: #f05032" data-label="Git" title="Git">
+                <svg class="tech-icon" role="img" aria-label="Git"><use href="assets/icons/tech-sprite.svg#tech-git"></use></svg>
+              </span>
+              <span class="stack-tile" style="--brand: #fc6d26" data-label="GitLab" title="GitLab">
+                <svg class="tech-icon" role="img" aria-label="GitLab"><use href="assets/icons/tech-sprite.svg#tech-gitlab"></use></svg>
+              </span>
+              <span class="stack-tile stack-tile-expanding" style="--brand: #a78bfa" data-label="RAG &amp; LLMs · Expanding" title="RAG &amp; LLMs (Expanding)">
+                <svg class="tech-icon" role="img" aria-label="RAG and LLMs (Expanding)"><use href="assets/icons/tech-sprite.svg#tech-ai"></use></svg>
+                <span class="expanding-badge" aria-hidden="true"></span>
+              </span>
+              <span class="stack-tile stack-tile-expanding" style="--brand: #ff9900" data-label="AWS · Expanding" title="AWS (Expanding)">
+                <svg class="tech-icon" role="img" aria-label="AWS (Expanding)"><use href="assets/icons/tech-sprite.svg#tech-aws"></use></svg>
+                <span class="expanding-badge" aria-hidden="true"></span>
+              </span>
+              <span class="stack-tile stack-tile-expanding" style="--brand: #2496ed" data-label="Docker · Expanding" title="Docker (Expanding)">
+                <svg class="tech-icon" role="img" aria-label="Docker (Expanding)"><use href="assets/icons/tech-sprite.svg#tech-docker"></use></svg>
+                <span class="expanding-badge" aria-hidden="true"></span>
+              </span>
+              <span class="stack-tile stack-tile-expanding" style="--brand: #ff4438" data-label="Redis · Expanding" title="Redis (Expanding)">
+                <svg class="tech-icon" role="img" aria-label="Redis (Expanding)"><use href="assets/icons/tech-sprite.svg#tech-redis"></use></svg>
+                <span class="expanding-badge" aria-hidden="true"></span>
+              </span>
             </div>
           </div>
         </div>
@@ -319,11 +368,8 @@
               </figure>
             </div>
             <div class="case-body">
-              <p class="case-meta">Prefeitura Municipal de Vitória da Conquista · 2025 – Present</p>
+              <p class="case-meta">Prefeitura Municipal de Vitória da Conquista · 2026</p>
               <h3 class="case-title">SGA Modernization &amp; Analytics Decoupling</h3>
-              <p class="case-summary">
-                Replaced a critically slow, unusable analytics module in a legacy PHP 5.4 municipal service system by architecting a dedicated NestJS and Quasar service over the existing database, now expanding into a full modular migration.
-              </p>
               <ul class="case-tags" aria-label="Technologies used">
                 <li class="tag">NestJS</li>
                 <li class="tag">Quasar / Vue 3</li>
@@ -356,11 +402,8 @@
               </figure>
             </div>
             <div class="case-body">
-              <p class="case-meta">Code4City Hackathon · Authorial Project · 2025</p>
+              <p class="case-meta">Code4City Hackathon · Authorial Project · 2026</p>
               <h3 class="case-title">UniVC / SIUNI: Corporate LMS &amp; AI Assistant</h3>
-              <p class="case-summary">
-                Authorial full-stack learning and talent platform built for the Code4City hackathon, featuring structured learning paths, gamification, cryptographically verified certificates, executive dashboards, and a RAG/LLM assistant.
-              </p>
               <ul class="case-tags" aria-label="Technologies used">
                 <li class="tag">NestJS</li>
                 <li class="tag">Quasar</li>
@@ -408,9 +451,6 @@
             <div class="case-body">
               <p class="case-meta">CEPEDI · Embarcatech Program · 2025 – 2026</p>
               <h3 class="case-title">AGV Software Architecture &amp; Fleet Telemetry</h3>
-              <p class="case-summary">
-                Led a multidisciplinary team under Scrum as Tech Lead and pitch presenter. Designed the software architecture and shortest-path spatial localization algorithm integrated with a real-time web telemetry dashboard (<code>agv-dashboard</code>).
-              </p>
               <ul class="case-tags" aria-label="Technologies used">
                 <li class="tag">System Architecture</li>
                 <li class="tag">Shortest-Path Algorithm</li>

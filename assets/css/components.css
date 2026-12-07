@@ -392,10 +392,11 @@
 
 .stack-strip-head {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 16px;
-  margin-bottom: 18px;
+  gap: 12px 16px;
+  margin-bottom: 10px;
 }
 
 .stack-strip-label {
@@ -406,9 +407,37 @@
   color: var(--color-muted);
 }
 
+.stack-legend {
+  display: inline-flex;
+  align-items: center;
+  gap: 16px;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: var(--color-muted);
+}
+
+.stack-legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.legend-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--color-accent);
+}
+
+.legend-dot-expanding {
+  background: var(--color-status-amber);
+  box-shadow: 0 0 8px rgb(251 191 36 / 55%);
+}
+
 .marquee {
   position: relative;
   overflow: hidden;
+  padding-block: 34px 12px;
   mask-image: linear-gradient(to right, transparent, #000 7%, #000 93%, transparent);
   -webkit-mask-image: linear-gradient(to right, transparent, #000 7%, #000 93%, transparent);
 }
@@ -423,8 +452,8 @@
 .marquee-group {
   display: flex;
   align-items: center;
-  gap: 12px;
-  padding-right: 12px;
+  gap: 14px;
+  padding-right: 14px;
   flex-shrink: 0;
 }
 
@@ -446,35 +475,88 @@
   }
 }
 
-.stack-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 9px 15px;
-  border-radius: var(--radius-pill);
+.stack-tile {
+  position: relative;
+  width: 58px;
+  height: 58px;
+  border-radius: 14px;
   border: 1px solid var(--color-line);
   background: var(--color-surface);
-  font-size: 0.86rem;
-  font-weight: 500;
   color: var(--color-text-secondary);
-  white-space: nowrap;
-  transition: border-color var(--t-fast), color var(--t-fast);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition:
+    transform var(--t-fast),
+    border-color var(--t-fast),
+    color var(--t-fast),
+    background-color var(--t-fast),
+    box-shadow var(--t-fast);
 }
 
-.stack-pill:hover {
+.stack-tile:hover {
+  transform: translateY(-3px);
   border-color: var(--color-accent-border);
-  color: var(--color-text);
+  color: var(--brand, var(--color-text));
+  background: var(--color-surface-hover);
+  box-shadow: var(--shadow-sm);
 }
 
-.stack-dot {
-  width: 7px;
-  height: 7px;
+.tech-icon {
+  width: 26px;
+  height: 26px;
+  fill: currentColor;
+  display: block;
+}
+
+/* Expanding track visual indicator */
+.stack-tile-expanding {
+  border-color: rgb(251 191 36 / 34%);
+  border-style: dashed;
+  background: linear-gradient(160deg, rgb(251 191 36 / 7%), var(--color-surface));
+}
+
+.stack-tile-expanding:hover {
+  border-color: rgb(251 191 36 / 68%);
+}
+
+.expanding-badge {
+  position: absolute;
+  top: -5px;
+  right: -5px;
+  width: 11px;
+  height: 11px;
   border-radius: 50%;
-  background: var(--color-accent);
+  background: var(--color-status-amber);
+  border: 2px solid var(--color-bg);
+  box-shadow: 0 0 8px rgb(251 191 36 / 55%);
 }
 
-.stack-pill-expanding .stack-dot {
-  background: var(--color-status-amber);
+/* Clean hover tooltip showing tech name (and Expanding status) */
+.stack-tile::after {
+  content: attr(data-label);
+  position: absolute;
+  bottom: calc(100% + 9px);
+  left: 50%;
+  transform: translateX(-50%) translateY(4px);
+  padding: 4px 9px;
+  border-radius: var(--radius-xs);
+  background: var(--color-glass-strong);
+  border: 1px solid var(--color-line-strong);
+  color: var(--color-text);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity var(--t-fast), transform var(--t-fast);
+  z-index: 5;
+}
+
+.stack-tile:hover::after {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
 }
 
 /* ---------- Filter Bar & Case Study Cards ---------- */
@@ -630,6 +712,15 @@
   justify-content: center;
 }
 
+.cases-grid.is-all-view .case-card:first-child .case-body {
+  justify-content: center;
+  padding: 28px 30px;
+}
+
+.cases-grid.is-all-view .case-card:first-child .case-tags {
+  margin-top: 14px;
+}
+
 .badge {
   display: inline-flex;
   align-items: center;
@@ -684,14 +775,8 @@
 }
 
 .case-title {
-  font-size: 1.28rem;
+  font-size: 1.24rem;
   font-weight: 700;
-  margin-bottom: 10px;
-}
-
-.case-summary {
-  font-size: 0.94rem;
-  color: var(--color-text-secondary);
   margin-bottom: 16px;
 }
 
@@ -870,15 +955,27 @@
 }
 
 .modal-block,
+.modal-intro,
 .modal-confidential {
   opacity: 0;
   transform: translateY(12px);
 }
 
 .modal-backdrop.is-open .modal-block,
+.modal-backdrop.is-open .modal-intro,
 .modal-backdrop.is-open .modal-confidential {
   animation: modalBlockRise 420ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
   animation-delay: calc(var(--stagger, 0) * 55ms + 70ms);
+}
+
+.modal-intro {
+  padding: 14px 16px;
+  border-left: 3px solid var(--color-accent);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  background: var(--color-accent-soft);
+  color: var(--color-text);
+  font-size: 0.98rem;
+  line-height: 1.6;
 }
 
 @keyframes modalBlockRise {
