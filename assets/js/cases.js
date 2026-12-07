@@ -72,6 +72,38 @@ const CASE_STUDIES = {
   },
 };
 
+function openDiagramLightbox(src, alt) {
+  const lightbox = document.createElement("div");
+  lightbox.className = "diagram-lightbox";
+  lightbox.setAttribute("role", "dialog");
+  lightbox.setAttribute("aria-modal", "true");
+  lightbox.setAttribute("aria-label", alt);
+
+  const img = document.createElement("img");
+  img.src = src;
+  img.alt = alt;
+  lightbox.append(img);
+
+  const close = () => {
+    lightbox.classList.remove("is-open");
+    document.removeEventListener("keydown", onKey);
+    setTimeout(() => lightbox.remove(), 240);
+  };
+
+  const onKey = (event) => {
+    if (event.key === "Escape") {
+      event.stopPropagation();
+      close();
+    }
+  };
+
+  lightbox.addEventListener("click", close);
+  document.addEventListener("keydown", onKey, true);
+  document.body.append(lightbox);
+
+  requestAnimationFrame(() => lightbox.classList.add("is-open"));
+}
+
 export function initCases() {
   // 1. Category Filter Pills
   const filters = [...document.querySelectorAll("[data-filter]")];
@@ -97,13 +129,15 @@ export function initCases() {
 
   // 2. Interactive Architecture Breakdown Modal
   const modal = document.querySelector("[data-case-modal]");
+  const dialog = modal?.querySelector(".modal-dialog");
   const modalBody = document.querySelector("[data-modal-body]");
   const modalTitle = document.querySelector("#modal-title");
   const modalEyebrow = document.querySelector("#modal-eyebrow");
   const closeBtn = document.querySelector("[data-close-modal]");
-  if (!modal || !modalBody || !modalTitle || !modalEyebrow) return;
+  if (!modal || !dialog || !modalBody || !modalTitle || !modalEyebrow) return;
 
   let lastTrigger = null;
+  let closeTimer = null;
 
   const renderCase = (key) => {
     const item = CASE_STUDIES[key];
@@ -112,9 +146,10 @@ export function initCases() {
     modalEyebrow.textContent = item.eyebrow;
     modalTitle.textContent = item.title;
 
+    let idx = 0;
     const reposMarkup =
       item.repos && item.repos.length
-        ? `<div class="modal-block">
+        ? `<div class="modal-block" style="--stagger: ${idx + 5}">
              <p class="modal-section-label">Source Code</p>
              <div class="modal-repos">
                ${item.repos
@@ -133,36 +168,38 @@ export function initCases() {
         : "";
 
     modalBody.innerHTML = `
-      <div class="modal-block">
+      <div class="modal-block" style="--stagger: ${idx++}">
         <p class="modal-section-label">Context &amp; Bottleneck</p>
         <p>${item.context}</p>
       </div>
-      <div class="modal-block">
+      <div class="modal-block" style="--stagger: ${idx++}">
         <p class="modal-section-label">Architecture Diagram</p>
         <figure class="modal-diagram-figure">
-          <img src="${item.diagramSrc}" alt="${item.diagramAlt}" width="880" height="440">
+          <button class="modal-diagram-zoom" type="button" data-zoom-diagram aria-label="Expand architecture diagram">
+            <img src="${item.diagramSrc}" alt="${item.diagramAlt}" width="880" height="440">
+          </button>
           <figcaption class="modal-diagram-caption">
-            <span>${item.diagramCaption}</span>
-            <a href="${item.diagramSrc}" target="_blank" rel="noopener noreferrer">Open full size ↗</a>
+            <span>${item.diagramCaption} · click diagram to zoom</span>
+            <a href="${item.diagramSrc}" target="_blank" rel="noopener noreferrer">Open SVG ↗</a>
           </figcaption>
         </figure>
       </div>
-      <div class="modal-block">
+      <div class="modal-block" style="--stagger: ${idx++}">
         <p class="modal-section-label">Architecture Decision</p>
         <p>${item.decision}</p>
       </div>
-      <div class="modal-block">
+      <div class="modal-block" style="--stagger: ${idx++}">
         <p class="modal-section-label">Key Trade-off</p>
         <p>${item.tradeoff}</p>
       </div>
-      <div class="modal-block">
+      <div class="modal-block" style="--stagger: ${idx++}">
         <p class="modal-section-label">Outcome &amp; Impact</p>
         <p>${item.impact}</p>
       </div>
       ${reposMarkup}
       ${
         item.confidential
-          ? `<div class="modal-confidential">
+          ? `<div class="modal-confidential" style="--stagger: ${idx + 1}">
                <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true" style="margin-top:2px">
                  <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
                  <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
@@ -172,32 +209,72 @@ export function initCases() {
           : ""
       }
     `;
+
+    const zoomTrigger = modalBody.querySelector("[data-zoom-diagram]");
+    zoomTrigger?.addEventListener("click", () => {
+      openDiagramLightbox(item.diagramSrc, item.diagramAlt);
+    });
+  };
+
+  const setOriginFromTrigger = (trigger) => {
+    const source = trigger?.closest(".case-card") || trigger;
+    if (!source) {
+      dialog.style.setProperty("--origin-x", "0px");
+      dialog.style.setProperty("--origin-y", "28px");
+      return;
+    }
+    const rect = source.getBoundingClientRect();
+    const cx = rect.left + rect.width / 2;
+    const cy = rect.top + rect.height / 2;
+    // Clamp offset so the modal glides smoothly from the card direction without jumping too far
+    const dx = Math.max(-90, Math.min(90, (cx - window.innerWidth / 2) * 0.28));
+    const dy = Math.max(-70, Math.min(70, (cy - window.innerHeight / 2) * 0.24));
+    dialog.style.setProperty("--origin-x", `${dx.toFixed(0)}px`);
+    dialog.style.setProperty("--origin-y", `${dy.toFixed(0)}px`);
   };
 
   const openModal = (key, trigger) => {
+    clearTimeout(closeTimer);
     lastTrigger = trigger;
+    setOriginFromTrigger(trigger);
     renderCase(key);
+    modal.classList.remove("is-closing");
     modal.hidden = false;
+    dialog.scrollTop = 0;
     document.body.style.overflow = "hidden";
+
     requestAnimationFrame(() => {
-      modal.classList.add("is-open");
-      closeBtn?.focus();
+      requestAnimationFrame(() => {
+        modal.classList.add("is-open");
+        closeBtn?.focus({ preventScroll: true });
+      });
     });
   };
 
   const closeModal = () => {
+    if (modal.hidden) return;
+    modal.classList.add("is-closing");
     modal.classList.remove("is-open");
     document.body.style.overflow = "";
-    setTimeout(() => {
+    closeTimer = setTimeout(() => {
       modal.hidden = true;
+      modal.classList.remove("is-closing");
       lastTrigger?.focus();
-    }, 220);
+    }, 230);
   };
 
   document.querySelectorAll("[data-open-case]").forEach((trigger) => {
     trigger.addEventListener("click", () => {
       openModal(trigger.dataset.openCase, trigger);
     });
+    if (trigger.tagName !== "BUTTON") {
+      trigger.addEventListener("keydown", (event) => {
+        if (event.key === "Enter" || event.key === " ") {
+          event.preventDefault();
+          openModal(trigger.dataset.openCase, trigger);
+        }
+      });
+    }
   });
 
   closeBtn?.addEventListener("click", closeModal);

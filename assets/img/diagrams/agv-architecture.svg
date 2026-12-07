@@ -116,8 +116,8 @@
     <text x="668" y="282" fill="#e8eefc" font-size="12" font-weight="600">Checkpoint B · On Track</text>
 
     <rect x="652" y="310" width="178" height="58" rx="9" fill="#0c0c30" stroke="#8aa2ff" stroke-opacity="0.2"/>
-    <text x="668" y="332" fill="#8aa2ff" font-size="10" font-weight="600" font-family="JetBrains Mono, ui-monospace, monospace">TEAM PROCESS</text>
-    <text x="668" y="352" fill="#e8eefc" font-size="12" font-weight="600">Scrum · Code Reviews</text>
+    <text x="668" y="332" fill="#8aa2ff" font-size="10" font-weight="600" font-family="JetBrains Mono, ui-monospace, monospace">SENSORS &amp; IMU</text>
+    <text x="668" y="352" fill="#e8eefc" font-size="12" font-weight="600">Distance · Accel / Gyro</text>
 
     <text x="741" y="392" text-anchor="middle" fill="#7f8ab0" font-size="10" font-family="JetBrains Mono, ui-monospace, monospace">github.com/Leo-Luz-code</text>
   </g>

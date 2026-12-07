@@ -603,24 +603,27 @@
   z-index: 1;
 }
 
-.case-diagram-preview {
+.case-cover-frame {
   position: relative;
+  aspect-ratio: 15 / 8;
   border-radius: var(--radius-sm);
   overflow: hidden;
   border: 1px solid rgb(165 184 255 / 16%);
   background: #04040e;
   box-shadow: 0 8px 24px rgb(3 2 7 / 45%);
+  cursor: pointer;
 }
 
-.case-diagram-preview img {
+.case-cover-frame img {
   width: 100%;
-  height: auto;
+  height: 100%;
+  object-fit: cover;
   display: block;
-  transition: transform var(--t-med);
+  transition: transform 380ms var(--ease-out), filter 300ms var(--ease-out);
 }
 
-.case-card:hover .case-diagram-preview img {
-  transform: scale(1.02);
+.case-card:hover .case-cover-frame img {
+  transform: scale(1.03);
 }
 
 .cases-grid.is-all-view .case-card:first-child .case-visual {
@@ -774,7 +777,7 @@
   color: var(--color-muted);
 }
 
-/* ---------- Case Study Detail Modal ---------- */
+/* ---------- Case Study Detail Modal (Interactive Origin-Aware Animation) ---------- */
 .modal-backdrop {
   position: fixed;
   inset: 0;
@@ -782,11 +785,14 @@
   display: grid;
   place-items: center;
   padding: 20px;
-  background: rgb(3 2 7 / 78%);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
+  background: rgb(3 2 7 / 0%);
+  backdrop-filter: blur(0px);
+  -webkit-backdrop-filter: blur(0px);
   opacity: 0;
-  transition: opacity var(--t-med);
+  transition:
+    opacity 320ms var(--ease-out),
+    background-color 360ms var(--ease-out),
+    backdrop-filter 360ms var(--ease-out);
 }
 
 .modal-backdrop[hidden] {
@@ -795,22 +801,35 @@
 
 .modal-backdrop.is-open {
   opacity: 1;
+  background: rgb(3 2 7 / 80%);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
 }
 
 .modal-dialog {
-  width: min(760px, 100%);
+  width: min(780px, 100%);
   max-height: 88dvh;
   overflow-y: auto;
   border-radius: var(--radius-lg);
   background: var(--color-surface);
   border: 1px solid var(--color-line-strong);
-  box-shadow: var(--shadow-lg);
-  transform: translateY(14px) scale(0.98);
-  transition: transform var(--t-med);
+  box-shadow: var(--shadow-lg), 0 0 0 1px rgb(94 126 255 / 14%);
+  opacity: 0;
+  transform: translate3d(var(--origin-x, 0px), var(--origin-y, 28px), 0) scale(0.92);
+  transition:
+    transform 420ms cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 280ms var(--ease-out);
 }
 
 .modal-backdrop.is-open .modal-dialog {
-  transform: translateY(0) scale(1);
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+.modal-backdrop.is-closing .modal-dialog {
+  opacity: 0;
+  transform: translate3d(0, 14px, 0) scale(0.96);
+  transition-duration: 210ms;
 }
 
 .modal-header {
@@ -835,18 +854,38 @@
   display: grid;
   place-items: center;
   flex-shrink: 0;
-  transition: background-color var(--t-fast), color var(--t-fast);
+  transition: background-color var(--t-fast), color var(--t-fast), transform var(--t-fast);
 }
 
 .modal-close:hover {
   background: var(--color-accent-soft);
   color: var(--color-text);
+  transform: rotate(90deg);
 }
 
 .modal-body {
   padding: 24px 26px 28px;
   display: grid;
   gap: 20px;
+}
+
+.modal-block,
+.modal-confidential {
+  opacity: 0;
+  transform: translateY(12px);
+}
+
+.modal-backdrop.is-open .modal-block,
+.modal-backdrop.is-open .modal-confidential {
+  animation: modalBlockRise 420ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation-delay: calc(var(--stagger, 0) * 55ms + 70ms);
+}
+
+@keyframes modalBlockRise {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 .modal-section-label {
@@ -871,14 +910,27 @@
   box-shadow: var(--shadow-md);
 }
 
+.modal-diagram-zoom {
+  display: block;
+  width: 100%;
+  cursor: zoom-in;
+  overflow: hidden;
+}
+
 .modal-diagram-figure img {
   width: 100%;
   height: auto;
   display: block;
+  transition: transform 340ms var(--ease-out);
+}
+
+.modal-diagram-zoom:hover img {
+  transform: scale(1.018);
 }
 
 .modal-diagram-caption {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 12px;
@@ -897,6 +949,55 @@
 
 .modal-diagram-caption a:hover {
   text-decoration: underline;
+}
+
+/* Fullscreen Interactive Diagram Lightbox */
+.diagram-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 650;
+  display: grid;
+  place-items: center;
+  padding: clamp(16px, 4vw, 48px);
+  background: rgb(3 2 7 / 90%);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  cursor: zoom-out;
+  opacity: 0;
+  transition: opacity 240ms var(--ease-out);
+}
+
+.diagram-lightbox.is-open {
+  opacity: 1;
+}
+
+.diagram-lightbox img {
+  width: min(1160px, 100%);
+  max-height: 90dvh;
+  object-fit: contain;
+  border-radius: var(--radius-md);
+  border: 1px solid rgb(165 184 255 / 28%);
+  box-shadow: var(--shadow-lg);
+  transform: scale(0.94);
+  transition: transform 320ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.diagram-lightbox.is-open img {
+  transform: scale(1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .modal-backdrop,
+  .modal-dialog,
+  .modal-block,
+  .modal-confidential,
+  .diagram-lightbox,
+  .diagram-lightbox img {
+    transition: none !important;
+    animation: none !important;
+    opacity: 1;
+    transform: none;
+  }
 }
 
 .modal-confidential {
@@ -1010,6 +1111,127 @@
 .timeline-desc {
   font-size: 0.9rem;
   color: var(--color-text-secondary);
+}
+
+/* ---------- Discreet Personal Projects Subsection (inside About) ---------- */
+.personal-projects {
+  margin-top: clamp(3rem, 5vw, 4.25rem);
+  padding-top: clamp(2.5rem, 4vw, 3.5rem);
+  border-top: 1px solid var(--color-line);
+}
+
+.personal-projects-head {
+  margin-bottom: 22px;
+}
+
+.personal-projects-title {
+  font-size: clamp(1.35rem, 2.4vw, 1.7rem);
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+
+.personal-projects-lead {
+  font-size: 0.95rem;
+  color: var(--color-text-secondary);
+}
+
+.personal-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+@media (max-width: 760px) {
+  .personal-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.personal-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 20px 22px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-line);
+  background: var(--color-surface);
+  overflow: hidden;
+  transition: border-color var(--t-fast), transform var(--t-fast), box-shadow var(--t-fast);
+}
+
+.personal-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    320px circle at var(--mx, 50%) var(--my, 0%),
+    var(--spotlight-color),
+    transparent 62%
+  );
+  opacity: 0;
+  transition: opacity var(--t-med);
+  pointer-events: none;
+}
+
+.personal-card:hover {
+  border-color: var(--color-accent-border);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-sm);
+}
+
+.personal-card:hover::before {
+  opacity: 1;
+}
+
+.personal-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.personal-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  background: var(--color-accent-soft);
+  border: 1px solid var(--color-accent-border);
+  color: var(--color-accent-bright);
+}
+
+.personal-name {
+  font-size: 1.06rem;
+  font-weight: 700;
+  margin-bottom: 3px;
+}
+
+.personal-origin {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: var(--color-muted);
+  margin-bottom: 10px;
+}
+
+.personal-desc {
+  font-size: 0.89rem;
+  color: var(--color-text-secondary);
+  margin-bottom: 16px;
+}
+
+.personal-desc code {
+  font-family: var(--font-mono);
+  font-size: 0.82em;
+  color: var(--color-text);
+}
+
+.personal-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: auto;
 }
 
 /* ---------- Current Focus & Roadmap Cards ---------- */
