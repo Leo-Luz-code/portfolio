@@ -1,0 +1,154 @@
+/* ==========================================================================
+   Design Tokens — Leonardo Luz Portfolio
+   Palette derived directly from the Midnight Obsidian-to-Navy reference:
+   #030207 -> #04040e -> #060513 -> #06071b -> #090923 -> #0b0a29 -> #0c0c30 -> #0f0e36 -> #110f40
+   ========================================================================== */
+
+:root {
+  /* Core Midnight-Navy Spectrum (from reference gradient) */
+  --void-950: #030207;
+  --void-900: #04040e;
+  --navy-900: #060513;
+  --navy-850: #06071b;
+  --navy-800: #090923;
+  --navy-750: #0b0a29;
+  --navy-700: #0c0c30;
+  --navy-650: #0f0e36;
+  --navy-600: #110f40;
+  --slate-edge: #1b1f23;
+
+  /* Semantic Surface Tokens (Dark-first executive palette) */
+  --color-bg: var(--navy-900);
+  --color-bg-deep: var(--void-950);
+  --color-surface: var(--navy-800);
+  --color-surface-2: var(--navy-700);
+  --color-surface-hover: var(--navy-600);
+  --color-glass: rgb(9 9 35 / 78%);
+  --color-glass-strong: rgb(6 7 27 / 92%);
+
+  /* Signature Gradient directly echoing the reference spectrum */
+  --gradient-signature: linear-gradient(
+    135deg,
+    #030207 0%,
+    #06071b 38%,
+    #0c0c30 72%,
+    #110f40 100%
+  );
+  --gradient-surface: linear-gradient(
+    160deg,
+    rgb(17 15 64 / 52%) 0%,
+    rgb(9 9 35 / 88%) 55%,
+    rgb(4 4 14 / 96%) 100%
+  );
+  --gradient-ambient: radial-gradient(
+    ellipse 70% 50% at 75% 0%,
+    rgb(17 15 64 / 65%) 0%,
+    rgb(11 10 41 / 25%) 48%,
+    transparent 75%
+  );
+
+  /* Typography & Ink */
+  --color-text: #f1f4fb;
+  --color-text-secondary: #b6bfd8;
+  --color-muted: #7f8ab0;
+
+  /* Serious Architectural Accent (Cobalt-Steel Indigo) */
+  --color-accent: #5e7eff;
+  --color-accent-bright: #8aa2ff;
+  --color-accent-soft: rgb(94 126 255 / 14%);
+  --color-accent-border: rgb(138 162 255 / 32%);
+  --color-on-accent: #ffffff;
+
+  /* Status & Supporting Accents */
+  --color-status-ok: #34d399;
+  --color-status-ok-soft: rgb(52 211 153 / 12%);
+  --color-status-amber: #fbbf24;
+  --color-status-amber-soft: rgb(251 191 36 / 12%);
+
+  /* Hairlines & Elevation */
+  --color-line: rgb(165 184 255 / 11%);
+  --color-line-strong: rgb(165 184 255 / 22%);
+  --shadow-sm: 0 4px 16px rgb(3 2 7 / 40%);
+  --shadow-md: 0 14px 36px rgb(3 2 7 / 55%);
+  --shadow-lg: 0 24px 64px rgb(3 2 7 / 72%);
+  --spotlight-color: rgb(94 126 255 / 11%);
+
+  /* Typography Families */
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-display: "Space Grotesk", "Inter", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Layout & Rhythm */
+  --content-width: 1140px;
+  --gutter: 32px;
+  --header-height: 72px;
+  --section-space: clamp(5rem, 9vw, 7.5rem);
+
+  /* Radii */
+  --radius-xs: 6px;
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-pill: 999px;
+
+  /* Transitions */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --t-fast: 160ms var(--ease-out);
+  --t-med: 280ms var(--ease-out);
+  --t-slow: 520ms var(--ease-out);
+
+  color-scheme: dark;
+}
+
+/* Light theme option — keeps the same serious midnight-navy authority */
+:root[data-theme="light"] {
+  --color-bg: #f6f7fb;
+  --color-bg-deep: #eceff7;
+  --color-surface: #ffffff;
+  --color-surface-2: #f0f2f9;
+  --color-surface-hover: #e7ebf7;
+  --color-glass: rgb(255 255 255 / 82%);
+  --color-glass-strong: rgb(255 255 255 / 95%);
+
+  --gradient-surface: linear-gradient(
+    160deg,
+    #ffffff 0%,
+    #f4f6fc 100%
+  );
+  --gradient-ambient: radial-gradient(
+    ellipse 70% 50% at 75% 0%,
+    rgb(17 15 64 / 7%) 0%,
+    transparent 70%
+  );
+
+  --color-text: #06071b;
+  --color-text-secondary: #343b5c;
+  --color-muted: #5d668a;
+
+  --color-accent: #1d35a8;
+  --color-accent-bright: #110f40;
+  --color-accent-soft: rgb(17 15 64 / 7%);
+  --color-accent-border: rgb(17 15 64 / 22%);
+  --color-on-accent: #ffffff;
+
+  --color-status-ok: #059669;
+  --color-status-ok-soft: rgb(5 150 105 / 10%);
+  --color-status-amber: #b45309;
+  --color-status-amber-soft: rgb(180 83 9 / 10%);
+
+  --color-line: rgb(11 10 41 / 11%);
+  --color-line-strong: rgb(11 10 41 / 20%);
+  --shadow-sm: 0 4px 14px rgb(6 7 27 / 6%);
+  --shadow-md: 0 12px 30px rgb(6 7 27 / 9%);
+  --shadow-lg: 0 22px 54px rgb(6 7 27 / 14%);
+  --spotlight-color: rgb(29 53 168 / 6%);
+
+  color-scheme: light;
+}
+
+@media (max-width: 760px) {
+  :root {
+    --gutter: 18px;
+    --header-height: 64px;
+  }
+}

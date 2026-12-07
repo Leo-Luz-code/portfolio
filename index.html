@@ -1,0 +1,769 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Leonardo Luz · Software Engineer</title>
+  <meta name="description" content="Leonardo Luz: Software Engineer focused on backend architecture, legacy system modernization, full-stack product delivery, and applied AI systems.">
+  <meta name="author" content="Leonardo Luz">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Leonardo Luz · Software Engineer">
+  <meta property="og:description" content="Full-stack & backend software engineer modernizing critical systems and expanding into AI engineering, system design, and cloud architecture.">
+
+  <!-- Fonts (Inter, Space Grotesk, JetBrains Mono) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="assets/css/tokens.css">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/layout.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+
+  <!-- Early scripts (prevent theme flicker & run opening reveal once per session) -->
+  <script src="assets/js/theme.js"></script>
+  <script src="assets/js/intro.js"></script>
+  <script type="module" src="assets/js/main.js"></script>
+
+  <!-- Structured Data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ProfilePage",
+    "inLanguage": "en",
+    "mainEntity": {
+      "@type": "Person",
+      "name": "Leonardo Luz",
+      "jobTitle": "Software Engineer",
+      "email": "mailto:leonardoluz768@gmail.com",
+      "sameAs": [
+        "https://github.com/Leo-Luz-code",
+        "https://www.linkedin.com/in/leonardo-luz-5548a3267"
+      ]
+    }
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <div class="header-sentinel" aria-hidden="true"></div>
+
+  <!-- ====================================================================
+       Navigation Header
+       ==================================================================== -->
+  <header class="site-header">
+    <div class="header-bar">
+      <a class="logo" href="#home" aria-label="Leonardo Luz, back to top">
+        <span class="logo-monogram" aria-hidden="true">LL<span class="logo-dot">.</span></span>
+        <span class="logo-text">Leonardo Luz<span class="logo-dot">.</span></span>
+      </a>
+
+      <nav class="site-nav" id="primary-nav" aria-label="Portfolio sections">
+        <ul class="nav-list">
+          <li><a class="nav-link" href="#home">Home</a></li>
+          <li><a class="nav-link" href="#work">Case Studies</a></li>
+          <li><a class="nav-link" href="#about">About &amp; Experience</a></li>
+          <li><a class="nav-link" href="#focus">Focus &amp; Roadmap</a></li>
+          <li><a class="nav-link" href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <button class="theme-toggle" type="button" data-theme-toggle aria-label="Toggle color theme" aria-pressed="true">
+          <svg class="icon icon-sun" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg class="icon icon-moon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+
+        <a class="button button-primary button-sm" href="#contact">
+          <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+            <polyline points="22,6 12,13 2,6"></polyline>
+          </svg>
+          <span class="header-cta-label">Let's talk</span>
+        </a>
+
+        <button class="menu-toggle" type="button" data-menu-toggle aria-label="Open menu" aria-expanded="false" aria-controls="primary-nav">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+            <line x1="4" y1="7" x2="20" y2="7"></line>
+            <line x1="4" y1="12" x2="20" y2="12"></line>
+            <line x1="4" y1="17" x2="20" y2="17"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- ==================================================================
+         Section 1: Hero & Core Stack
+         ================================================================== -->
+    <section id="home" class="hero-section" aria-labelledby="hero-title">
+      <div class="container">
+        <div class="hero-grid">
+          <div class="hero-copy">
+            <div class="status-pill">
+              <span class="status-dot" aria-hidden="true"></span>
+              <span>Available for international remote roles &amp; technical contracts</span>
+            </div>
+
+            <p class="hero-greeting"><span data-greeting>Hello,</span> I'm</p>
+            <h1 id="hero-title" class="hero-title">Leonardo <span class="highlight">Luz</span></h1>
+            <p class="hero-role">Software Engineer · Full-Stack, Backend &amp; System Modernization</p>
+
+            <p class="hero-lead">
+              I architect, build, and modernize reliable web and backend systems end-to-end, from diagnosing <strong>production database bottlenecks</strong> to shipping clean APIs and full-stack applications with <strong>TypeScript, NestJS, Vue/Quasar, Python, and PostgreSQL</strong>.
+            </p>
+            <p class="hero-lead">
+              Actively expanding my engineering depth into <strong>Applied AI (RAG/LLMs)</strong>, <strong>System Design</strong>, and <strong>Cloud Architecture (AWS &amp; Docker)</strong>.
+            </p>
+
+            <div class="hero-actions">
+              <a class="button button-primary" href="#work">
+                Explore case studies
+                <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true">
+                  <line x1="5" y1="12" x2="19" y2="12"></line>
+                  <polyline points="12 5 19 12 12 19"></polyline>
+                </svg>
+              </a>
+              <a class="button" href="#contact">Start a conversation</a>
+            </div>
+
+            <div class="hero-links">
+              <a class="hero-inline-link" href="https://github.com/Leo-Luz-code" target="_blank" rel="noopener noreferrer">
+                <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path>
+                </svg>
+                GitHub
+              </a>
+              <span aria-hidden="true">·</span>
+              <a class="hero-inline-link" href="https://www.linkedin.com/in/leonardo-luz-5548a3267" target="_blank" rel="noopener noreferrer">
+                <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
+                  <rect x="2" y="9" width="4" height="12"></rect>
+                  <circle cx="4" cy="4" r="2"></circle>
+                </svg>
+                LinkedIn
+              </a>
+              <span aria-hidden="true">·</span>
+              <span>English (Advanced) · Brazil (UTC-3)</span>
+            </div>
+          </div>
+
+          <!-- Interactive Engineering Snapshot Card -->
+          <aside class="snapshot-card" data-spotlight aria-label="Engineering profile snapshot">
+            <div class="snapshot-top">
+              <div class="snapshot-identity">
+                <div class="snapshot-avatar" aria-hidden="true">LL</div>
+                <div>
+                  <p class="snapshot-name">Leonardo Luz</p>
+                  <p class="snapshot-handle">@Leo-Luz-code · B.Sc. CS</p>
+                </div>
+              </div>
+              <div class="snapshot-clock" title="Local time in Bahia, Brazil (BRT / UTC-3)">
+                <span data-local-time>BRT --:--</span>
+              </div>
+            </div>
+
+            <div class="snapshot-tabs" role="tablist" aria-label="Profile details">
+              <button class="snapshot-tab" type="button" role="tab" aria-selected="true" aria-controls="panel-overview" id="tab-overview" data-tab="overview">Overview</button>
+              <button class="snapshot-tab" type="button" role="tab" aria-selected="false" aria-controls="panel-delivery" id="tab-delivery" data-tab="delivery">Core Focus</button>
+              <button class="snapshot-tab" type="button" role="tab" aria-selected="false" aria-controls="panel-availability" id="tab-availability" data-tab="availability">Availability</button>
+            </div>
+
+            <div class="snapshot-panel" role="tabpanel" id="panel-overview" aria-labelledby="tab-overview" data-panel="overview">
+              <div class="snapshot-metrics">
+                <div class="metric-box">
+                  <span class="metric-label">Primary Stack</span>
+                  <span class="metric-value">TS · NestJS · Vue</span>
+                </div>
+                <div class="metric-box">
+                  <span class="metric-label">Databases</span>
+                  <span class="metric-value">PostgreSQL · MySQL</span>
+                </div>
+                <div class="metric-box">
+                  <span class="metric-label">Leadership</span>
+                  <span class="metric-value">Tech Lead · Scrum</span>
+                </div>
+                <div class="metric-box">
+                  <span class="metric-label">Expanding Into</span>
+                  <span class="metric-value">RAG · AWS · Docker</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="snapshot-panel" role="tabpanel" id="panel-delivery" aria-labelledby="tab-delivery" data-panel="delivery" hidden>
+              <ul class="snapshot-list">
+                <li>
+                  <span class="snapshot-bullet" aria-hidden="true"></span>
+                  <span><strong>Legacy Modernization:</strong> Incremental strangler migrations over production databases without halting operations.</span>
+                </li>
+                <li>
+                  <span class="snapshot-bullet" aria-hidden="true"></span>
+                  <span><strong>Full-Stack Product Delivery:</strong> Requirements, API design, data modeling, and clean frontend execution.</span>
+                </li>
+                <li>
+                  <span class="snapshot-bullet" aria-hidden="true"></span>
+                  <span><strong>Applied AI Integration:</strong> Practical RAG/LLM features grounded in real workflows and clear trade-offs.</span>
+                </li>
+              </ul>
+            </div>
+
+            <div class="snapshot-panel" role="tabpanel" id="panel-availability" aria-labelledby="tab-availability" data-panel="availability" hidden>
+              <ul class="snapshot-list">
+                <li>
+                  <span class="snapshot-bullet" aria-hidden="true"></span>
+                  <span><strong>Remote International:</strong> Full-time or B2B contractor roles aligned with US &amp; EU timezones.</span>
+                </li>
+                <li>
+                  <span class="snapshot-bullet" aria-hidden="true"></span>
+                  <span><strong>Fixed-Scope Sprints:</strong> Backend bottlenecks, API integrations, system modernization, and AI prototypes.</span>
+                </li>
+                <li>
+                  <span class="snapshot-bullet" aria-hidden="true"></span>
+                  <span><strong>Independent Venture:</strong> Operating commercial engagements via <strong>Atlas Software</strong>.</span>
+                </li>
+              </ul>
+            </div>
+
+            <div class="snapshot-footer">
+              <span>Vitória da Conquista, BR</span>
+              <span>Atlas Software</span>
+            </div>
+          </aside>
+        </div>
+
+        <!-- Seamless Infinite Stack Marquee -->
+        <div class="stack-strip" aria-label="Technical stack">
+          <div class="stack-strip-head">
+            <span class="stack-strip-label">Core Technologies &amp; Active Tracks</span>
+            <span class="stack-strip-label">Hover to pause</span>
+          </div>
+
+          <div class="marquee" data-marquee>
+            <div class="marquee-track">
+              <span class="stack-pill"><span class="stack-dot" aria-hidden="true"></span>TypeScript</span>
+              <span class="stack-pill"><span class="stack-dot" aria-hidden="true"></span>Node.js</span>
+              <span class="stack-pill"><span class="stack-dot" aria-hidden="true"></span>NestJS</span>
+              <span class="stack-pill"><span class="stack-dot" aria-hidden="true"></span>Python</span>
+              <span class="stack-pill"><span class="stack-dot" aria-hidden="true"></span>Vue 3 &amp; Quasar</span>
+              <span class="stack-pill"><span class="stack-dot" aria-hidden="true"></span>PostgreSQL</span>
+              <span class="stack-pill"><span class="stack-dot" aria-hidden="true"></span>MySQL</span>
+              <span class="stack-pill"><span class="stack-dot" aria-hidden="true"></span>Prisma ORM</span>
+              <span class="stack-pill"><span class="stack-dot" aria-hidden="true"></span>RESTful APIs</span>
+              <span class="stack-pill"><span class="stack-dot" aria-hidden="true"></span>Tailwind CSS</span>
+              <span class="stack-pill"><span class="stack-dot" aria-hidden="true"></span>C / C++</span>
+              <span class="stack-pill"><span class="stack-dot" aria-hidden="true"></span>Linux &amp; Git/GitLab</span>
+              <span class="stack-pill stack-pill-expanding"><span class="stack-dot" aria-hidden="true"></span>RAG &amp; LLMs (Expanding)</span>
+              <span class="stack-pill stack-pill-expanding"><span class="stack-dot" aria-hidden="true"></span>AWS &amp; Cloud (Expanding)</span>
+              <span class="stack-pill stack-pill-expanding"><span class="stack-dot" aria-hidden="true"></span>Docker &amp; Redis (Expanding)</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================================================================
+         Section 2: Selected Work & Technical Case Studies
+         ================================================================== -->
+    <section id="work" class="section" aria-labelledby="work-title">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="section-heading-group">
+            <p class="section-eyebrow">Selected Work</p>
+            <h2 id="work-title" class="section-title">Engineering <span class="highlight">Case Studies</span></h2>
+            <p class="section-subtitle">
+              Real systems, architectural trade-offs, and honest engineering documentation. For internal institutional systems, production screens and source code are omitted to respect confidentiality, with architecture diagrams and decisions shown instead.
+            </p>
+          </div>
+
+          <a class="button" href="https://github.com/Leo-Luz-code" target="_blank" rel="noopener noreferrer">
+            <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path>
+            </svg>
+            View GitHub
+          </a>
+        </div>
+
+        <!-- Category Filters -->
+        <div class="filter-bar reveal" role="group" aria-label="Filter case studies">
+          <button class="filter-pill is-active" type="button" data-filter="all">All Work</button>
+          <button class="filter-pill" type="button" data-filter="backend">Modernization &amp; Backend</button>
+          <button class="filter-pill" type="button" data-filter="fullstack">Full-Stack &amp; AI</button>
+          <button class="filter-pill" type="button" data-filter="architecture">Architecture &amp; Leadership</button>
+        </div>
+
+        <div class="cases-grid is-all-view">
+          <!-- Case 1: SGA Modernization -->
+          <article class="case-card reveal" data-category="backend" data-spotlight>
+            <div class="case-visual">
+              <div class="case-visual-top">
+                <span class="badge badge-prod">Production Track</span>
+                <span class="case-confidential-tag">
+                  <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true">
+                    <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                    <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                  </svg>
+                  Confidential UI
+                </span>
+              </div>
+              <div class="mini-arch" aria-hidden="true">
+                <div class="arch-node">Legacy PHP 5.4<small>Slow Analytics</small></div>
+                <span class="arch-arrow">→</span>
+                <div class="arch-node arch-node-accent">NestJS + Quasar<small>SGA Estatísticas</small></div>
+                <span class="arch-arrow">↔</span>
+                <div class="arch-node">Shared DB<small>Zero Downtime</small></div>
+              </div>
+            </div>
+            <div class="case-body">
+              <p class="case-meta">Prefeitura Municipal de Vitória da Conquista · 2025 – Present</p>
+              <h3 class="case-title">SGA Modernization &amp; Analytics Decoupling</h3>
+              <p class="case-summary">
+                Replaced a critically slow, unusable analytics module in a legacy PHP 5.4 municipal service system by architecting a dedicated NestJS and Quasar service over the existing database, now expanding into a full modular migration.
+              </p>
+              <ul class="case-tags" aria-label="Technologies used">
+                <li class="tag">NestJS</li>
+                <li class="tag">Quasar / Vue 3</li>
+                <li class="tag">TypeScript</li>
+                <li class="tag">SQL Optimization</li>
+                <li class="tag">Strangler Pattern</li>
+              </ul>
+              <div class="case-footer">
+                <button class="case-trigger" type="button" data-open-case="sga">
+                  Read architecture breakdown
+                  <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true">
+                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                    <polyline points="12 5 19 12 12 19"></polyline>
+                  </svg>
+                </button>
+                <span class="case-note">Before / After diagram</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Case 2: UniVC / SIUNI -->
+          <article class="case-card reveal" style="--reveal-delay: 80ms" data-category="fullstack" data-spotlight>
+            <div class="case-visual">
+              <div class="case-visual-top">
+                <span class="badge badge-prod">Code4City Hackathon</span>
+                <span class="case-confidential-tag">Open Source</span>
+              </div>
+              <div class="mini-arch" aria-hidden="true">
+                <div class="arch-node">Quasar LMS<small>Trails &amp; Dashboards</small></div>
+                <span class="arch-arrow">→</span>
+                <div class="arch-node arch-node-accent">NestJS API<small>Hash Certs + RAG</small></div>
+                <span class="arch-arrow">→</span>
+                <div class="arch-node">PostgreSQL<small>+ LLM Context</small></div>
+              </div>
+            </div>
+            <div class="case-body">
+              <p class="case-meta">Code4City Hackathon · Authorial Project · 2025</p>
+              <h3 class="case-title">UniVC / SIUNI: Corporate LMS &amp; AI Assistant</h3>
+              <p class="case-summary">
+                Authorial full-stack learning and talent platform built for the Code4City hackathon, featuring structured learning paths, gamification, cryptographically verified certificates, executive dashboards, and a RAG/LLM assistant.
+              </p>
+              <ul class="case-tags" aria-label="Technologies used">
+                <li class="tag">NestJS</li>
+                <li class="tag">Quasar</li>
+                <li class="tag">PostgreSQL</li>
+                <li class="tag">RAG / LLM</li>
+                <li class="tag">Crypto Hashing</li>
+              </ul>
+              <div class="case-footer">
+                <button class="case-trigger" type="button" data-open-case="univc">
+                  Read architecture breakdown
+                  <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true">
+                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                    <polyline points="12 5 19 12 12 19"></polyline>
+                  </svg>
+                </button>
+                <div class="case-repo-links">
+                  <a class="case-repo-link" href="https://github.com/Leo-Luz-code/avaunivc-backend" target="_blank" rel="noopener noreferrer">
+                    <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path>
+                    </svg>
+                    Backend
+                  </a>
+                  <a class="case-repo-link" href="https://github.com/Leo-Luz-code/avaunivc-frontend" target="_blank" rel="noopener noreferrer">
+                    <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path>
+                    </svg>
+                    Frontend
+                  </a>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Case 3: AGV Software Architecture -->
+          <article class="case-card reveal" style="--reveal-delay: 140ms" data-category="architecture" data-spotlight>
+            <div class="case-visual">
+              <div class="case-visual-top">
+                <span class="badge badge-finalist">Finalist · Bahia Innovate Summit</span>
+                <span class="case-confidential-tag">Tech Lead &amp; Pitch</span>
+              </div>
+              <div class="mini-arch" aria-hidden="true">
+                <div class="arch-node">Spatial Graph<small>Shortest Path</small></div>
+                <span class="arch-arrow">→</span>
+                <div class="arch-node arch-node-accent">AGV Core<small>Localization</small></div>
+                <span class="arch-arrow">→</span>
+                <div class="arch-node">Web Dashboard<small>Live Telemetry</small></div>
+              </div>
+            </div>
+            <div class="case-body">
+              <p class="case-meta">CEPEDI · Embarcatech Program · 2025 – 2026</p>
+              <h3 class="case-title">AGV Software Architecture &amp; Fleet Telemetry</h3>
+              <p class="case-summary">
+                Led a multidisciplinary team under Scrum as Tech Lead and pitch presenter. Designed the software architecture and shortest-path spatial localization algorithm integrated with a real-time web telemetry dashboard (<code>agv-dashboard</code>).
+              </p>
+              <ul class="case-tags" aria-label="Technologies used">
+                <li class="tag">System Architecture</li>
+                <li class="tag">Shortest-Path Algorithm</li>
+                <li class="tag">Web Dashboard</li>
+                <li class="tag">Scrum / Airtable</li>
+              </ul>
+              <div class="case-footer">
+                <button class="case-trigger" type="button" data-open-case="agv">
+                  Read architecture breakdown
+                  <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true">
+                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                    <polyline points="12 5 19 12 12 19"></polyline>
+                  </svg>
+                </button>
+                <div class="case-repo-links">
+                  <a class="case-repo-link" href="https://github.com/Leo-Luz-code/agv-dashboard" target="_blank" rel="noopener noreferrer">
+                    <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path>
+                    </svg>
+                    GitHub
+                  </a>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================================================================
+         Section 3: About & Experience Timeline
+         ================================================================== -->
+    <section id="about" class="section" aria-labelledby="about-title">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="section-heading-group">
+            <p class="section-eyebrow">Background</p>
+            <h2 id="about-title" class="section-title">About &amp; <span class="highlight">Experience</span></h2>
+            <p class="section-subtitle">
+              Combining computer science fundamentals, pragmatic system modernization, and clear communication across technical and business teams.
+            </p>
+          </div>
+        </div>
+
+        <div class="about-grid">
+          <div class="about-narrative reveal">
+            <p>
+              I'm a Computer Science student at <strong>UESB</strong> and a full-stack &amp; backend Software Engineer based in Brazil, working comfortably in English with remote teams and international clients.
+            </p>
+            <p>
+              My strongest work lives where real operational pain meets pragmatic engineering: untangling slow legacy systems without disrupting users, structuring maintainable APIs and relational schemas, and leading teams from raw requirements to shipped software.
+            </p>
+            <p>
+              I believe seniority isn't about inflating buzzwords. It's about making clear architectural trade-offs, owning reliability and data security, and staying transparent about what you've shipped versus what you're actively mastering.
+            </p>
+
+            <div class="principles-list" aria-label="Engineering principles">
+              <div class="principle-item">
+                <h4>Pragmatic Modernization</h4>
+                <p>Prefer incremental, zero-downtime migrations over risky big-bang rewrites when real users depend on the database.</p>
+              </div>
+              <div class="principle-item">
+                <h4>End-to-End Ownership</h4>
+                <p>Bridge product requirements, database modeling, backend architecture, frontend execution, and technical pitching.</p>
+              </div>
+              <div class="principle-item">
+                <h4>Confidentiality &amp; Reliability</h4>
+                <p>Treat institutional and client data with strict security hygiene: zero leaks, clean abstractions, and clear scope boundaries.</p>
+              </div>
+            </div>
+          </div>
+
+          <ol class="timeline reveal" style="--reveal-delay: 90ms" aria-label="Experience and education timeline">
+            <li class="timeline-item">
+              <p class="timeline-period">Mar 2025 – Present</p>
+              <h3 class="timeline-role">Full-Stack Software Development Intern</h3>
+              <p class="timeline-org">Prefeitura Municipal de Vitória da Conquista</p>
+              <p class="timeline-desc">
+                Spearheaded SGA modernization (decoupling analytics from PHP 5.4 into NestJS and Quasar over the existing database), built geospatial citizen-service maps, automated PDF reporting, digital timekeeping fixes, procurement API integrations, and maintained critical legacy workflows under GitLab code reviews.
+              </p>
+            </li>
+
+            <li class="timeline-item">
+              <p class="timeline-period">Apr 2025 – Apr 2026</p>
+              <h3 class="timeline-role">Software Resident &amp; Tech Lead</h3>
+              <p class="timeline-org">CEPEDI · Embarcatech Program</p>
+              <p class="timeline-desc">
+                Led a multidisciplinary engineering team using Scrum (Airtable), running sprints, backlog, code reviews, and technical pitching. Architected the software layer and shortest-path spatial navigation for an AGV finalist at Bahia Innovate Summit.
+              </p>
+            </li>
+
+            <li class="timeline-item">
+              <p class="timeline-period">May 2022 – Jul 2022</p>
+              <h3 class="timeline-role">Full-Stack Software Development Intern</h3>
+              <p class="timeline-org">BeTalent · Pelotas, RS</p>
+              <p class="timeline-desc">
+                Built operational KPI dashboards and management charts (PHP, JavaScript, MySQL) and maintained legacy web features on tight delivery schedules.
+              </p>
+            </li>
+
+            <li class="timeline-item">
+              <p class="timeline-period">Jan 2022 – Present</p>
+              <h3 class="timeline-role">B.Sc. in Computer Science</h3>
+              <p class="timeline-org">Universidade Estadual do Sudoeste da Bahia (UESB)</p>
+              <p class="timeline-desc">
+                Core grounding in algorithms, data structures, relational databases, software engineering, and distributed systems fundamentals.
+              </p>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================================================================
+         Section 4: Current Focus & Roadmap (Incremental Growth Area)
+         ================================================================== -->
+    <section id="focus" class="section" aria-labelledby="focus-title">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="section-heading-group">
+            <p class="section-eyebrow">Transparency</p>
+            <h2 id="focus-title" class="section-title">Current Focus &amp; <span class="highlight">Roadmap</span></h2>
+            <p class="section-subtitle">
+              A clear distinction between the engineering capabilities I deliver in production today and the architecture tracks I am actively deepening.
+            </p>
+          </div>
+        </div>
+
+        <div class="focus-grid">
+          <article class="focus-card reveal">
+            <div class="focus-card-head">
+              <h3>What I Deliver Today</h3>
+              <span class="badge badge-prod">Production Ready</span>
+            </div>
+            <ul class="focus-list">
+              <li>
+                <svg class="icon icon-sm focus-icon" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                <span><strong>Backend &amp; APIs:</strong> TypeScript, Node.js, NestJS, Express, Python, Prisma ORM, RESTful design, and cron jobs.</span>
+              </li>
+              <li>
+                <svg class="icon icon-sm focus-icon" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                <span><strong>Databases &amp; Legacy Refactoring:</strong> PostgreSQL, MySQL, query bottleneck diagnosis, and incremental migrations.</span>
+              </li>
+              <li>
+                <svg class="icon icon-sm focus-icon" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                <span><strong>Frontend &amp; Product Execution:</strong> Vue 3, Quasar Framework, Tailwind CSS, Pinia, requirements engineering, and technical pitching.</span>
+              </li>
+              <li>
+                <svg class="icon icon-sm focus-icon" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                <span><strong>Deployment &amp; Workflow:</strong> Linux, Git/GitLab code reviews, AWS basics (EC2, S3, Elastic Beanstalk), Supabase, Vercel, Render.</span>
+              </li>
+            </ul>
+          </article>
+
+          <article class="focus-card reveal" style="--reveal-delay: 80ms">
+            <div class="focus-card-head">
+              <h3>Actively Expanding Into</h3>
+              <span class="badge badge-lab">Active Study Track</span>
+            </div>
+            <ul class="focus-list">
+              <li>
+                <svg class="icon icon-sm focus-icon" viewBox="0 0 24 24" aria-hidden="true"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline></svg>
+                <span><strong>Applied AI &amp; RAG Systems:</strong> Document ingestion, chunking strategies, embeddings, hybrid retrieval, and context evaluation.</span>
+              </li>
+              <li>
+                <svg class="icon icon-sm focus-icon" viewBox="0 0 24 24" aria-hidden="true"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline></svg>
+                <span><strong>System Design:</strong> Distributed reliability, asynchronous queues, idempotency, caching strategies, and bottleneck analysis.</span>
+              </li>
+              <li>
+                <svg class="icon icon-sm focus-icon" viewBox="0 0 24 24" aria-hidden="true"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline></svg>
+                <span><strong>Cloud &amp; Containers:</strong> Dockerizing production stacks, Redis caching, GitHub Actions CI/CD, and AWS Cloud Practitioner / Solutions Architect preparation.</span>
+              </li>
+            </ul>
+          </article>
+        </div>
+
+        <!-- Modular placeholder ready for future content (YouTube / Articles) -->
+        <div class="future-slot reveal">
+          <div>
+            <h3>Technical Breakdowns &amp; Short Engineering Videos (Coming Soon)</h3>
+            <p>
+              This section will host short, practical engineering notes and architecture walkthroughs in English covering webhooks, SQL execution plans, legacy migrations, and system trade-offs.
+            </p>
+          </div>
+          <span class="badge badge-finalist">Next Iteration</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================================================================
+         Section 5: Contact
+         ================================================================== -->
+    <section id="contact" class="section" aria-labelledby="contact-title">
+      <div class="container">
+        <div class="contact-grid">
+          <div class="reveal">
+            <p class="section-eyebrow">Contact</p>
+            <h2 id="contact-title" class="section-title">Let's build <span class="highlight">reliable software</span></h2>
+            <p class="section-subtitle">
+              Open to international remote Software Engineer roles, technical consulting, and scoped backend or full-stack engagements. Reach out directly; I usually respond within 24 hours.
+            </p>
+
+            <div class="contact-cards">
+              <button class="contact-email-card" type="button" data-copy-email="leonardoluz768@gmail.com">
+                <span class="contact-email-left">
+                  <span class="contact-email-icon" aria-hidden="true">
+                    <svg class="icon" viewBox="0 0 24 24">
+                      <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                      <polyline points="22,6 12,13 2,6"></polyline>
+                    </svg>
+                  </span>
+                  <span>
+                    <span class="contact-email-label" data-copy-label aria-live="polite">Direct email (click to copy)</span>
+                    <span class="contact-email-address">leonardoluz768@gmail.com</span>
+                  </span>
+                </span>
+                <span class="copy-pill" data-copy-badge>Copy</span>
+              </button>
+
+              <div class="social-row">
+                <a class="social-card" href="https://www.linkedin.com/in/leonardo-luz-5548a3267" target="_blank" rel="noopener noreferrer">
+                  <span class="social-card-left">
+                    <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
+                      <rect x="2" y="9" width="4" height="12"></rect>
+                      <circle cx="4" cy="4" r="2"></circle>
+                    </svg>
+                    LinkedIn
+                  </span>
+                  <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true">
+                    <line x1="7" y1="17" x2="17" y2="7"></line>
+                    <polyline points="7 7 17 7 17 17"></polyline>
+                  </svg>
+                </a>
+
+                <a class="social-card" href="https://github.com/Leo-Luz-code" target="_blank" rel="noopener noreferrer">
+                  <span class="social-card-left">
+                    <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path>
+                    </svg>
+                    GitHub
+                  </span>
+                  <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true">
+                    <line x1="7" y1="17" x2="17" y2="7"></line>
+                    <polyline points="7 7 17 7 17 17"></polyline>
+                  </svg>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <form class="contact-form reveal" style="--reveal-delay: 80ms" data-contact-form novalidate>
+            <div>
+              <h3 class="contact-form-title">Send a message</h3>
+              <p class="contact-form-note">Opens your email client pre-filled with your message, ready to connect to a form backend when deployed.</p>
+            </div>
+
+            <div class="field">
+              <label for="contact-name">Your name</label>
+              <input id="contact-name" name="name" type="text" autocomplete="name" placeholder="Jane Doe" required>
+            </div>
+
+            <div class="field">
+              <label for="contact-email">Work email</label>
+              <input id="contact-email" name="email" type="email" autocomplete="email" placeholder="jane@company.com" required>
+            </div>
+
+            <div class="field">
+              <label for="contact-message">Project or opportunity details</label>
+              <textarea id="contact-message" name="message" placeholder="Tell me briefly about the system, role, or timeline..." required></textarea>
+            </div>
+
+            <p class="form-feedback" data-form-feedback role="status" hidden></p>
+
+            <button class="button button-primary" type="submit">
+              Compose email
+              <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true">
+                <line x1="22" y1="2" x2="11" y2="13"></line>
+                <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+              </svg>
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ====================================================================
+       Footer
+       ==================================================================== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top-row">
+        <div class="footer-brand">
+          <p class="footer-name">Leonardo Luz<span class="logo-dot">.</span></p>
+          <p class="footer-tagline">
+            Software Engineer focused on backend architecture, legacy modernization, and end-to-end full-stack delivery.
+          </p>
+          <p class="footer-venture">Independent Software Engineer · Operating via Atlas Software</p>
+        </div>
+
+        <nav aria-label="Footer navigation">
+          <ul class="footer-nav">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#work">Case Studies</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#focus">Focus</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </nav>
+      </div>
+
+      <div class="footer-bottom-row">
+        <p>© <span data-year>2026</span> Leonardo Luz. Built with semantic HTML, modular CSS, and vanilla JavaScript.</p>
+        <a class="back-to-top" href="#home">
+          Back to top
+          <span aria-hidden="true">↑</span>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ====================================================================
+       Case Study Detail Modal (Populated dynamically by assets/js/cases.js)
+       ==================================================================== -->
+  <div class="modal-backdrop" data-case-modal hidden role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <div>
+          <p class="section-eyebrow" id="modal-eyebrow" style="margin-bottom: 6px;"></p>
+          <h3 id="modal-title" style="font-size: 1.4rem;"></h3>
+        </div>
+        <button class="modal-close" type="button" data-close-modal aria-label="Close case study">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <div class="modal-body" data-modal-body></div>
+    </div>
+  </div>
+</body>
+</html>

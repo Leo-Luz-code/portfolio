@@ -1,0 +1,9 @@
+# OS & editor files
+.DS_Store
+Thumbs.db
+*.swp
+.vscode/
+.idea/
+
+# Local reference screenshot (not part of deployed site)
+Captura de tela*.png
