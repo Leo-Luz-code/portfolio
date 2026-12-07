@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#030207"/>
+      <stop offset="48%" stop-color="#080926"/>
+      <stop offset="100%" stop-color="#151454"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="78%" cy="22%" r="65%">
+      <stop offset="0%" stop-color="#5e7eff" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#5e7eff" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Midnight Squircle -->
+  <rect x="2" y="2" width="60" height="60" rx="15" fill="url(#bg)"/>
+  <rect x="2" y="2" width="60" height="60" rx="15" fill="url(#glow)"/>
+  <rect x="2.75" y="2.75" width="58.5" height="58.5" rx="14.25" fill="none" stroke="#8aa2ff" stroke-opacity="0.35" stroke-width="1.5"/>
+
+  <!-- Geometric "LL" Monogram (pure vector paths so it never depends on installed fonts) -->
+  <!-- First L -->
+  <path d="M13 18h5.6v22.4h10.2V46H13V18z" fill="#f1f4fb"/>
+  <!-- Second L -->
+  <path d="M31.8 18h5.6v22.4h10.2V46H31.8V18z" fill="#f1f4fb"/>
+  <!-- Signature Cobalt Dot -->
+  <circle cx="52.2" cy="42.4" r="3.8" fill="#5e7eff"/>
+</svg>
