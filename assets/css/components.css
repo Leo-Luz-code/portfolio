@@ -189,198 +189,126 @@
   color: var(--color-accent-bright);
 }
 
-/* ---------- Hero Engineering Snapshot Card ---------- */
-.snapshot-card {
+/* ---------- Hero Executive Portrait Card ---------- */
+.portrait-card {
   position: relative;
   border-radius: var(--radius-lg);
-  padding: 24px;
   background: var(--gradient-signature);
   border: 1px solid rgb(165 184 255 / 18%);
   box-shadow: var(--shadow-lg);
   color: #f1f4fb;
   overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  max-width: 410px;
+  width: 100%;
+  justify-self: end;
 }
 
-.snapshot-card::before {
+/* Subtle architectural dot pattern + cobalt halo behind cutout */
+.portrait-card::before {
   content: "";
   position: absolute;
   inset: 0;
-  background: radial-gradient(
-    circle at var(--mx, 80%) var(--my, 15%),
-    rgb(94 126 255 / 22%),
-    transparent 55%
-  );
+  background-image:
+    radial-gradient(
+      circle at var(--mx, 58%) var(--my, 38%),
+      rgb(94 126 255 / 26%),
+      transparent 56%
+    ),
+    radial-gradient(rgb(138 162 255 / 16%) 1px, transparent 1px);
+  background-size: 100% 100%, 22px 22px;
   pointer-events: none;
 }
 
-.snapshot-top {
+.portrait-top {
   position: relative;
+  z-index: 2;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 14px;
-  padding-bottom: 18px;
-  border-bottom: 1px solid rgb(165 184 255 / 14%);
+  gap: 12px;
+  padding: 18px 20px 0;
 }
 
-.snapshot-identity {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-}
-
-.snapshot-avatar {
-  width: 52px;
-  height: 52px;
-  border-radius: 14px;
-  display: grid;
-  place-items: center;
-  background: linear-gradient(135deg, #110f40, #23277a);
-  border: 1px solid rgb(165 184 255 / 26%);
-  font-family: var(--font-display);
-  font-weight: 700;
-  font-size: 1.15rem;
-  color: #ffffff;
-  flex-shrink: 0;
-}
-
-.snapshot-name {
-  font-family: var(--font-display);
-  font-weight: 600;
-  font-size: 1.05rem;
-  color: #f1f4fb;
-}
-
-.snapshot-handle {
+.portrait-badge {
   font-family: var(--font-mono);
-  font-size: 0.78rem;
-  color: #9ba8cf;
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 5px 11px;
+  border-radius: var(--radius-pill);
+  background: rgb(94 126 255 / 16%);
+  border: 1px solid rgb(138 162 255 / 28%);
+  color: #c5d3fb;
 }
 
-.snapshot-clock {
+.portrait-clock {
   font-family: var(--font-mono);
-  font-size: 0.76rem;
+  font-size: 0.74rem;
   padding: 5px 10px;
   border-radius: var(--radius-pill);
-  background: rgb(255 255 255 / 6%);
-  border: 1px solid rgb(165 184 255 / 16%);
+  background: rgb(3 2 7 / 52%);
+  border: 1px solid rgb(165 184 255 / 18%);
   color: #c5d0f2;
   white-space: nowrap;
 }
 
-/* Interactive Snapshot Tabs */
-.snapshot-tabs {
+.portrait-stage {
   position: relative;
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 6px;
-  margin-top: 18px;
-  padding: 4px;
-  border-radius: var(--radius-sm);
-  background: rgb(3 2 7 / 55%);
-  border: 1px solid rgb(165 184 255 / 12%);
-}
-
-.snapshot-tab {
-  padding: 7px 10px;
-  border-radius: 7px;
-  font-size: 0.79rem;
-  font-weight: 500;
-  color: #9ba8cf;
-  transition: background-color var(--t-fast), color var(--t-fast);
-}
-
-.snapshot-tab:hover {
-  color: #ffffff;
-}
-
-.snapshot-tab[aria-selected="true"] {
-  background: rgb(94 126 255 / 24%);
-  color: #ffffff;
-}
-
-.snapshot-panel {
-  position: relative;
-  margin-top: 18px;
-  min-height: 205px;
-}
-
-.snapshot-panel[hidden] {
-  display: none;
-}
-
-.snapshot-metrics {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 10px;
-}
-
-.metric-box {
-  padding: 13px;
-  border-radius: var(--radius-sm);
-  background: rgb(255 255 255 / 4%);
-  border: 1px solid rgb(165 184 255 / 11%);
-}
-
-.metric-label {
-  display: block;
-  font-family: var(--font-mono);
-  font-size: 0.7rem;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  color: #8f9cc4;
-  margin-bottom: 4px;
-}
-
-.metric-value {
-  font-family: var(--font-display);
-  font-size: 0.94rem;
-  font-weight: 600;
-  color: #f1f4fb;
-}
-
-.snapshot-list {
-  display: grid;
-  gap: 10px;
-}
-
-.snapshot-list li {
+  z-index: 1;
+  aspect-ratio: 4 / 4.35;
   display: flex;
-  align-items: flex-start;
-  gap: 10px;
-  padding: 10px 12px;
-  border-radius: var(--radius-sm);
-  background: rgb(255 255 255 / 4%);
-  border: 1px solid rgb(165 184 255 / 10%);
-  font-size: 0.85rem;
-  color: #d2daf2;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 6px 0 0;
+  overflow: hidden;
 }
 
-.snapshot-list strong {
-  color: #ffffff;
+/* Subtle bottom vignette so the shirt base blends smoothly into the footer */
+.portrait-stage::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 76px;
+  background: linear-gradient(to top, rgb(6 7 27 / 92%) 0%, rgb(6 7 27 / 42%) 50%, transparent 100%);
+  pointer-events: none;
 }
 
-.snapshot-bullet {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: #5e7eff;
-  margin-top: 8px;
-  flex-shrink: 0;
+.portrait-stage img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  display: block;
+  filter: drop-shadow(0 16px 32px rgb(3 2 7 / 58%));
+  transition: transform 480ms var(--ease-out);
 }
 
-.snapshot-footer {
+.portrait-card:hover .portrait-stage img {
+  transform: scale(1.025);
+}
+
+.portrait-footer {
   position: relative;
-  margin-top: 18px;
-  padding-top: 14px;
-  border-top: 1px solid rgb(165 184 255 / 12%);
+  z-index: 2;
+  padding: 13px 20px 15px;
+  background: rgb(4 4 14 / 72%);
+  border-top: 1px solid rgb(165 184 255 / 14%);
   display: flex;
   justify-content: space-between;
   align-items: center;
   gap: 12px;
   font-family: var(--font-mono);
   font-size: 0.74rem;
-  color: #8f9cc4;
+  color: #9ba8cf;
+}
+
+@media (max-width: 960px) {
+  .portrait-card {
+    justify-self: center;
+    max-width: 390px;
+  }
 }
 
 /* ---------- Tech Stack Marquee ---------- */

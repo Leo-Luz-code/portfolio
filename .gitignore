@@ -5,5 +5,6 @@ Thumbs.db
 .vscode/
 .idea/
 
-# Local reference screenshot (not part of deployed site)
+# Local reference / raw unedited source images (not part of deployed site)
 Captura de tela*.png
+assets/img/WhatsApp Image*.jpeg

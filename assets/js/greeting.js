@@ -34,24 +34,4 @@ export function initGreetingAndSnapshot() {
   if (yearEl) {
     yearEl.textContent = String(new Date().getFullYear());
   }
-
-  // Interactive tabs inside the Hero Engineering Snapshot Card
-  const tabs = [...document.querySelectorAll("[data-tab]")];
-  const panels = [...document.querySelectorAll("[data-panel]")];
-  if (!tabs.length || !panels.length) return;
-
-  const selectTab = (name) => {
-    tabs.forEach((tab) => {
-      const selected = tab.dataset.tab === name;
-      tab.setAttribute("aria-selected", String(selected));
-    });
-
-    panels.forEach((panel) => {
-      panel.hidden = panel.dataset.panel !== name;
-    });
-  };
-
-  tabs.forEach((tab) => {
-    tab.addEventListener("click", () => selectTab(tab.dataset.tab));
-  });
 }
